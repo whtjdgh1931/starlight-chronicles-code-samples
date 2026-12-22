@@ -1,21 +1,62 @@
 # Starlight Chronicles
 
-[C# 소스 (300개)](Source/Assets) · [게임 실행](#게임-실행) · [Unity 데모 실행](#unity-데모-실행)
+**게임 클라이언트 개발 · 게임 QA | 조성호 · 1인 개발 · Unity / C#**
 
-공개 소스는 원본의 게임 C# 파일을 폴더 구조와 함께 담았습니다. 운영 시트 식별자가 들어간 Editor 업로더는 제외했습니다. 공개 C# 소스에서 구현을 살펴보고, 게임 빌드와 Unity 데모를 각각 실행할 수 있습니다.
+몬스터를 사냥해 장비를 얻고, 성장시킨 캐릭터로 혼자 또는 다른 플레이어와 보스에 도전하는 Windows용 2D 횡스크롤 액션 RPG입니다. 메이플스토리의 이동과 성장 방식을 참고해 기획하고 개발했습니다.
 
-**조성호 · Unity / C# 기반 Windows 2D 액션 RPG · 1인 개발**
+| 포트폴리오 | 주요 내용 | PDF | PowerPoint |
+| --- | --- | --- | --- |
+| **클라이언트 개발** | 로비 참가 취소, 캐릭터 복원, 협동 전투와 보상 저장 | [21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 다운로드](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
+| **게임 QA** | 결함 재현, 수동 플레이, Unity 자동 검사와 수정 후 재검사 | [23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
+| **QA 통합 보고서** | 저장 복원, 보스 투사체, 협동 보스 체력 표시의 재현 절차와 결과 | [7쪽](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true) | — |
 
-몬스터를 사냥해 얻은 장비로 캐릭터를 성장시키고, 혼자 또는 다른 플레이어와 보스전에 도전하는 게임입니다. 캐릭터와 전투, 외부 서비스 연동, 저장 복구, 개발용 검증 도구를 구현했습니다. 메이플스토리의 이동과 성장 구조를 참고해 시작한 학습 프로젝트이며, 저장소 이름은 `copyMaplestory`입니다.
+[플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행) · [Unity 데모](#unity-데모-실행) · [C# 소스 300개](Source/Assets) · [QA 검사 결과](#검증-기록) · [AI 활용 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-ai-portfolio)
 
-[핵심 구현](#핵심-구현) · [AI 활용과 검증 도구](#ai-활용과-검증-도구) · [검증 기록](#검증-기록)
+<p align="center">
+  <a href="https://youtu.be/G9FgYX6wWyw"><img src="docs/portfolio/Title.png" width="640" alt="Starlight Chronicles 타이틀 화면을 누르면 YouTube 플레이 영상이 열립니다"></a>
+</p>
 
+## 핵심 구현
 
-| 항목 | 내용 |
-| --- | --- |
-| 개발 기간 | 2026.05.22 ~ 진행 중 (저장소 최초 커밋 기준) |
-| 개발 환경 | Unity 6000.4.8f1 · C# · Windows PC |
-| 문서 기준 | 2026.11.22 · `network` 브랜치 · `0a9fe0f` |
+클라이언트 포트폴리오의 각 사례에서 구현을 결정한 조건과 해당 코드를 연결했습니다. GIF는 PPTX를 내려받아 PowerPoint 슬라이드 쇼에서 볼 수 있습니다.
+
+| 쪽 | 기능 | 구현과 코드 |
+| --- | --- | --- |
+| 6–7 | 온라인 로비 | Relay 응답을 기다리는 동안 참가가 취소되면 [이미 참여한 로비에서 나간 뒤 요청을 종료](Source/Assets/01_Scripts/Network/InternetRoomService.cs#L126-L157)합니다. |
+| 8 | 사냥터 생성 수 제한 | [현재 몬스터 수와 상한](Source/Assets/01_Scripts/Map/MonsterSpawner.cs#L181-L188)을 비교합니다. 상한이 7마리이고 5마리가 살아 있으면 4마리 생성 요청에도 2마리만 추가합니다. |
+| 9–11 | 캐릭터 성장과 장비 | [저장 데이터를 복원](Source/Assets/01_Scripts/Save/SaveDataRestorer.cs#L10-L30)할 때 [레벨별 능력치를 다시 계산](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)합니다. 장비를 바꿀 때는 [인벤토리와 착용 슬롯을 함께 처리](Source/Assets/01_Scripts/Item/EquipmentTransferService.cs#L18-L42)합니다. |
+| 12–13 | 몬스터 행동과 보스 공격 | [몬스터 상태 전환](Source/Assets/01_Scripts/Monster/MonsterFSM/MonsterFSM.cs#L93-L147)을 관리하고, 보스의 [최종 예고선과 투사체](Source/Assets/01_Scripts/Monster/Attack/Boss/Attack/BossFanProjectileAttack.cs#L33-L68)가 같은 발사점과 방향을 쓰도록 했습니다. |
+| 14–17 | 협동 보스전 | [현재·최대 HP를 함께 전송](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L276-L278)합니다. 참가자 화면에서는 [기본 공격 준비 자세](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L733-L741)를 먼저 보여 주고, 실제 공격과 피해는 서버가 판정합니다. |
+| 18 | 전투 보상 저장 | [결과 ID로 중복 지급을 차단](Source/Assets/01_Scripts/Save/LocalBattleResult.cs#L44-L90)합니다. 파일 저장이 실패하면 같은 세션에서 기존 결과를 그대로 다시 저장합니다. |
+
+**구현 해설**　[참가자 입력과 서버 판정](01-coop-input.md) · [보스 공격 예고](02-boss-telegraph.md) · [보상 저장과 재시도](03-battle-result-save.md)
+
+## 검증 기록
+
+개인 프로젝트에서 선정한 기능 QA 사례입니다. [QA 통합 보고서](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true)에 재현 절차와 결과, 검사 로그를 모았습니다.
+
+| 검사 대상 | 확인한 결과 | QA 발표 자료 | 통합 보고서 |
+| --- | --- | --- | --- |
+| 같은 캐릭터에 저장 반복 적용 | 장비가 없는 5레벨 캐릭터의 최대 HP가 저장 직전 550에서 2회차 950, 3회차 1,350으로 증가했습니다. 수정 후 세 가지 장비 조건에서 2·3회차를 비교한 6건 모두 저장 직전 능력치와 일치했습니다. | 5–8쪽 | 1–2쪽, 6쪽 |
+| 보스 부채꼴 공격 | 직접 피했을 때 HP는 2,430으로 유지됐고, 별도로 피격됐을 때는 2,040에서 1,933으로 107 줄었습니다. 자동 검사에서는 공격 경로 밖에 캐릭터를 고정하고 투사체 5발이 모두 회수될 때까지 HP 1,000이 유지되는지 확인했습니다. | 13–17쪽 | 3–4쪽, 7쪽 |
+| 방장과 참가자의 보스 체력 표시 | 테스트용 최대 HP가 서로 달라 체력 바가 다르게 보였습니다. [서버가 보낸 두 값으로 표시](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L334-L337)하도록 수정한 뒤, 같은 PC에서 5개 시점을 두 차례 비교해 10회 모두 체력 비율과 막대 수가 일치했습니다. | 18–21쪽 | 5쪽 |
+
+### 협동 보스전에서 두 화면을 비교한 시점
+
+Unity Main Editor와 Player 2에서 방장 쪽 최대 HP는 500, 참가자 쪽은 2,000으로 설정했습니다. 아래는 수정 후 화면이 안정됐을 때의 표시 비율입니다.
+
+| 화면 | 입장 | 방장 공격 | 참가자 공격 | 연속 공격 | 재입장 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 방장 | 100% | 83% | 65% | 30% | 100% |
+| 참가자 | 100% | 83% | 65% | 30% | 100% |
+
+방장 공격 직후의 HP는 412.5 / 500입니다. 게임에서 82.5%를 올림해 83%로 표시합니다. 외부망에서의 동작과 전송 직후 두 화면 사이의 지연은 측정하지 않았습니다.
+
+## AI 활용과 검증 도구
+
+퀘스트 보상 지급 직후 저장에 실패하면 같은 보상을 두 번 받을 수 있는지 확인했습니다. Codex를 활용해 [저장 실패와 재시도](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L729-L773)를 재현하는 Unity 에디터 도구를 만들었습니다.
+
+별도 자동 검사에서는 보유량 10에 보상 7을 더한 직후 파일 쓰기를 한 번 실패시키자 메모리에는 17, 파일에는 10이 남았습니다. 보상 재요청은 거부됐고 저장만 다시 시도한 뒤 파일에도 17이 기록됐습니다. 자세한 과정은 QA 포트폴리오 9–10쪽에 담았습니다.
 
 ## 게임 실행
 
@@ -26,60 +67,15 @@
 
 외부 리소스와 글꼴 라이선스 고지는 ZIP의 `THIRD-PARTY-NOTICES.txt`를 참고하세요.
 
-[AI 활용 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-ai-portfolio)
-
-## 핵심 구현
-
-### 인증·Lobby·Relay 연결과 참가 취소
-
-Unity Authentication으로 익명 인증한 뒤 Lobby에서 방에 참가하고 Relay 연결 정보를 받습니다. Relay 응답이 돌아오면 취소 여부를 확인한 후 현재 세션에 방을 등록합니다. 기다리는 동안 취소하거나 Relay 참가가 실패하면 이미 참가한 Lobby에서 나가는 정리를 시도합니다. [참가와 취소 처리](Source/Assets/01_Scripts/Network/InternetRoomService.cs)
-
-### Google Sheets 실패 복구와 사냥터 데이터 이관
-
-외부 시트에서 읽은 데이터는 스냅샷으로 검증합니다. 원격 로딩에 실패하면 로컬 캐시를 확인하고, 사용할 수 있는 캐시가 없으면 내장 기본 데이터를 사용합니다. 존재하지 않는 문서 ID로 실제 HTTP 404를 재현한 검사에서는 캐시 유무에 따라 각 복구 경로가 실행됐고, 로딩 완료 이벤트가 각각 한 번 발생했습니다. [데이터 로더](Source/Assets/01_Scripts/Manager/DataManager.cs)
-사냥터 입장 레벨과 난이도·구역별 몬스터 생성 규칙을 `HuntDifficulty`, `HuntSpawn` 테이블로 옮겼습니다. 난이도·구역 조합의 누락·중복, 몬스터 ID, 생성 수량과 주기 범위를 검사합니다. 구형 캐시에 빠진 사냥터 테이블은 내장 기본값으로 보완합니다. [스냅샷 검증](Source/Assets/01_Scripts/Data/GameDataSnapshotValidator.cs) · [구형 캐시 변환](Source/Assets/01_Scripts/Data/GameDataSnapshotSerializer.cs)
-
-### 협동 보스전의 서버 판정과 참가자 화면 반응
-
-서버가 보스의 체력과 전투 결과를 결정하고 클라이언트에 전달합니다. 공동 씬 이동은 참가자 전원의 로딩과 준비 응답을 확인한 뒤 전투를 시작합니다. [보스 상태 동기화](Source/Assets/01_Scripts/Network/NetworkBossController.cs) · [공동 씬 이동](Source/Assets/01_Scripts/Network/NetworkBossSceneFlow.cs)
-
-참가자가 기본 공격 키를 누르면 자신의 화면에 준비 자세를 바로 표시합니다. 서버가 승인하면 공격 모션을 재생하고, 피해는 서버에서 판정합니다. 검기 스킬 연출은 서버가 확정한 발사 위치와 방향을 따릅니다. 이동·점프는 참가자 본인의 **최대 위치 보간 설정을 `0.10초 → 0.04초`**로 조정했습니다. 실제 2인 플레이에서 입력부터 화면 반응까지 걸리는 시간은 측정 대상으로 남아 있습니다. [참가자 입력 처리](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs) · [공격 준비 자세](Source/Assets/01_Scripts/Player/PlayerVisual.cs) · [투사체 발사](Source/Assets/01_Scripts/Player/Skill/PlayerProjectileSkillExecutor.cs)
-
-### 캐릭터 저장과 백업 복원
-
-저장할 때 임시 파일에 먼저 기록한 뒤 본 파일을 교체합니다. 본 파일이 손상되면 백업을 읽어 상태를 복원합니다. 백업으로 복원한 직후 쓰기가 실패해도 정상 백업이 보존되는지 확인했습니다. [저장소 코드](Source/Assets/01_Scripts/Save/SaveFileStorage.cs)
-## AI 활용과 검증 도구
-
-### 전투음이 겹치는 문제를 재생 정책으로 풀기
-
-여러 참가자가 동시에 공격할 때 다른 캐릭터의 효과음에 본인의 타격음이 묻힐 수 있다고 판단했습니다. 본인의 타격음을 구분할 수 있어야 한다는 기준을 세우고, Codex를 활용해 재생 코드를 검토하고 구현했습니다. 본인과 다른 참가자의 재생 채널을 나누고, 원격 효과음에 볼륨 감쇠와 타격음 재생 간격을 적용했습니다. 채널이 가득 차면 해당 효과음만 생략합니다. 다인 플레이에서의 음량과 간격은 청취 검증 항목입니다. [전투음 재생 코드](Source/Assets/01_Scripts/Audio/CombatSoundPlayer.cs)
-
-### 플레이를 반복하지 않고 퀘스트 저장 실패 재현
-
-보상 수령과 저장 실패를 확인할 때마다 사냥과 수집을 되풀이하는 시간을 줄이고자 Unity Inspector 도구를 만들었습니다. 캐릭터 슬롯과 퀘스트를 선택하면 기존 게임 API로 수락·처치·보상 수령을 요청할 수 있습니다. 저장 쓰기를 한 번 실패시키고 저장만 재시도한 뒤, 전후 스냅샷과 저장 파일을 비교해 퀘스트 상태와 보상 중복 여부를 확인하도록 구성했습니다. `Tools > Debug > Create Quest Tester`에서 추가할 수 있습니다. [Quest Tester 코드](Source/Assets/01_Scripts/Debug/QuestValidation)
-
-개발자는 문제와 목표 동작, 검증 기준을 정했습니다. Codex는 코드 조사, 구현과 수정, 검사 작성에 활용했습니다. 타이틀·보스맵 배경과 일부 몬스터·NPC·투사체·전투 효과 이미지에도 이미지 생성을 사용했습니다. 일부 전투 효과음은 AI의 도움으로 작성한 코드로 로컬에서 합성했습니다.
-
-## 검증 기록
-
-| 기록 | 확인한 범위 |
-| --- | --- |
-| 11월 19일 · 저장·복구 | 임시 Unity Editor 검사 48건 통과. 본 파일 손상 후 백업 복원, 쓰기 실패 후 정상 백업 보존 등 확인 |
-| 11월 20일 · 보스·드롭 | 임시 Unity 검사 65건 통과. 드롭 ID·확률 검증, 실제 프리팹의 예고 방향과 발사 방향 일치, 투사체 풀 재사용 확인 |
-| 11월 20일 · HTTP·네트워크 | 실제 HTTP 404 후 캐시·기본 데이터 복구. 로컬 UDP에 지연 120±20ms와 손실률 5%를 설정한 뒤 최종 공격 예고를 147.4ms 후 수신하고 발사점·방향·숨김 확인 |
-| 11월 22일 · 참가자 입력 반응 | 격리 프리팹에서 기본 공격 준비 자세의 즉시 표시와 연타 중복 방지, 참가자 본인에 한정한 보간 적용 및 객체 제거 시 기존 값 복원 확인 |
-
-11월 19–20일 기록은 각 문서에 표시된 작업본과 환경에서 실행했습니다. Unity Test Framework 패키지는 설치되어 있으며, 위 기록은 격리 스크립트와 개발 중 실행 결과입니다. 최신 코드의 외부망 2인 보스전과 이탈·재접속, 실제 입력 반응 비교는 후속 검증 범위입니다. 플레이 체크리스트
-
 ## Unity 데모 실행
 
-1. 저장소를 내려받은 뒤 Unity Hub에서 [`UnityDemo`](UnityDemo) 폴더를 추가합니다.
-2. Unity **6000.4.8f1**에서 `Assets/Scenes/PortfolioDemo.unity`를 열고 **Play**를 누릅니다.
-3. **Start boss attack**을 누릅니다. 분홍 예고가 위치를 추적하다가 금색으로 바뀌면 공격 경로가 확정됩니다. **Lane** 버튼으로 경로를 벗어나 피할 수 있습니다.
+1. 이 저장소를 내려받아 Unity Hub에 [UnityDemo](UnityDemo) 폴더를 추가합니다.
+2. Unity **6000.4.8f1**에서 `Assets/Scenes/PortfolioDemo.unity`를 열고 Play를 누릅니다.
+3. **Start boss attack**을 눌러 조준을 시작합니다. 분홍색 예고가 플레이어 위치를 추적하고 금색으로 바뀌면 경로가 확정됩니다. **Lane** 버튼으로 경로를 벗어나 회피할 수 있습니다.
 
-데모 화면은 Unity 기본 GUI로 구성했습니다. 외부 에셋 구매나 서비스 계정 없이 실행할 수 있습니다.
+이 데모는 보스의 조준과 회피만 따로 실행할 수 있도록 Unity 기본 GUI로 제작했습니다. 전체 게임은 위 Windows 빌드에서 플레이할 수 있습니다.
 
-코드 문서는 원본 C# 발췌입니다. 데모는 보스 예고·경로 확정·회피 흐름을 독립적으로 확인할 수 있게 구성했습니다.
+[Source](Source/Assets)에는 게임의 C# 파일을 원래 폴더 구조로 공개했습니다. 운영용 시트 식별자가 들어간 업로더는 제외했습니다. Unity Hub에서는 독립 프로젝트인 `UnityDemo`를 열어 주세요.
 
 ## 외부 리소스 및 라이브러리
 
@@ -111,19 +107,3 @@ Unity Authentication으로 익명 인증한 뒤 Lobby에서 방에 참가하고 
 | Multiplayer Services | 2.1.3 |
 | Unity Transport | 2.7.2 |
 | Unity Test Framework | 1.6.0 |
-
-패키지 전체 목록은 manifest.json을 참고하세요.
-
-## 프로젝트 구조
-
-| 경로 | 내용 |
-| --- | --- |
-| `Assets/00_Scenes` | 타이틀·캐릭터 선택·마을·사냥터·보스·대기방 씬 |
-| `Assets/01_Scripts/Player`, `Monster` | 캐릭터와 몬스터 행동·전투 |
-| `Assets/01_Scripts/Network` | 접속·씬 이동·전투 동기화 |
-| `Assets/01_Scripts/Data`, `Save` | 게임 데이터와 저장·복구 |
-| `Assets/01_Scripts/UI`, `Audio` | 화면 표시와 사운드 |
-| `Assets/01_Scripts/ObjectPool` | 반복 생성 객체 재사용 |
-| `Assets/Config`, `Assets/05_ScriptableObject` | 설정 에셋 |
-| `Assets/Art`, `Assets/Effects` | 게임 이미지와 효과 |
-| `Assets/99_Assets` | 외부 에셋 |

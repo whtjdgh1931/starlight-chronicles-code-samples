@@ -6,11 +6,15 @@
 
 | 포트폴리오 | 주요 내용 | PDF | PowerPoint |
 | --- | --- | --- | --- |
-| **클라이언트 개발** | 캐릭터 복원, 협동 전투 입력과 서버 판정, 보상 저장 | [보기 · 21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 다운로드 · GIF 5개](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
-| **게임 QA** | 능력치 오류 재현, 투사체 회피·피격 비교, 방장과 참가자의 화면 대조 | [보기 · 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 다운로드 · GIF 1개](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
+| **클라이언트 개발** | 캐릭터 복원, 협동 전투 입력과 서버 판정, 보상 저장 | [보기 · 21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 42.3 MB · GIF 5개](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
+| **게임 QA** | 능력치 오류 재현, 투사체 회피·피격 비교, 방장과 참가자의 화면 대조 | [보기 · 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 41.9 MB · GIF 1개](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
 | **QA 통합 보고서** | 저장 복원, 보스 투사체, 협동 보스 체력 표시의 재현 절차와 결과 | [보기 · 7쪽](docs/portfolio/Starlight_Chronicles_QA_Report.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true) | — |
 
-PDF를 내려받으면 목차에서 원하는 페이지로 이동하고 관련 코드와 보고서를 열 수 있습니다. GIF는 PowerPoint 슬라이드 쇼에서 재생할 수 있습니다.
+**[통합 포트폴리오 보기 · 55쪽](docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf)** · [PDF 다운로드 · 9.9 MB](docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf?raw=true)
+
+Starlight Chronicles(1–21쪽), Project Nemesis(22–40쪽), 출격! 용병단(41–55쪽)을 한 파일에 담았습니다.
+
+클라이언트 개발은 **3쪽**, 게임 QA는 **2쪽**에 목차가 있습니다. PDF를 내려받으면 목차와 본문 상단 메뉴에서 원하는 장으로 이동할 수 있습니다. 개요의 YouTube와 GitHub 로고는 플레이 영상과 소스 코드로 연결됩니다. GIF는 PowerPoint 슬라이드 쇼에서 재생됩니다.
 
 [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행) · [Unity 데모](#unity-데모-실행) · [C# 소스 300개](Source/Assets) · [QA 검사 결과](#검증-기록) · [AI 활용 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-ai-portfolio)
 

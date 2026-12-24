@@ -1,14 +1,16 @@
 # Starlight Chronicles
 
-**게임 클라이언트 개발 · 게임 QA | 조성호 · 1인 개발 · Unity / C#**
+**조성호 | 개인 프로젝트 · 기획, 개발, QA | Unity 6000.4.8f1 / C# · Windows**
 
-몬스터를 사냥해 장비를 얻고, 성장시킨 캐릭터로 혼자 또는 다른 플레이어와 보스에 도전하는 Windows용 2D 횡스크롤 액션 RPG입니다. 메이플스토리의 이동과 성장 방식을 참고해 기획하고 개발했습니다.
+몬스터를 사냥해 얻은 장비를 강화하고, 혼자 또는 다른 플레이어와 보스에 도전하는 2D 횡스크롤 액션 RPG입니다. 메이플스토리의 이동과 성장 방식을 참고했습니다.
 
 | 포트폴리오 | 주요 내용 | PDF | PowerPoint |
 | --- | --- | --- | --- |
-| **클라이언트 개발** | 로비 참가 취소, 캐릭터 복원, 협동 전투와 보상 저장 | [21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 다운로드](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
-| **게임 QA** | 결함 재현, 수동 플레이, Unity 자동 검사와 수정 후 재검사 | [23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
-| **QA 통합 보고서** | 저장 복원, 보스 투사체, 협동 보스 체력 표시의 재현 절차와 결과 | [7쪽](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true) | — |
+| **클라이언트 개발** | 캐릭터 복원, 협동 전투 입력과 서버 판정, 보상 저장 | [보기 · 21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 다운로드 · GIF 5개](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
+| **게임 QA** | 능력치 오류 재현, 투사체 회피·피격 비교, 방장과 참가자의 화면 대조 | [보기 · 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 다운로드 · GIF 1개](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
+| **QA 통합 보고서** | 저장 복원, 보스 투사체, 협동 보스 체력 표시의 재현 절차와 결과 | [보기 · 7쪽](docs/portfolio/Starlight_Chronicles_QA_Report.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true) | — |
+
+PDF를 내려받으면 목차에서 원하는 페이지로 이동하고 관련 코드와 보고서를 열 수 있습니다. GIF는 PowerPoint 슬라이드 쇼에서 재생할 수 있습니다.
 
 [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행) · [Unity 데모](#unity-데모-실행) · [C# 소스 300개](Source/Assets) · [QA 검사 결과](#검증-기록) · [AI 활용 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-ai-portfolio)
 
@@ -18,34 +20,44 @@
 
 ## 핵심 구현
 
-클라이언트 포트폴리오의 각 사례에서 구현을 결정한 조건과 해당 코드를 연결했습니다. GIF는 PPTX를 내려받아 PowerPoint 슬라이드 쇼에서 볼 수 있습니다.
+클라이언트 포트폴리오 5쪽에서 캐릭터 선택부터 보상 저장까지 각 단계를 담당하는 클래스를 볼 수 있습니다. 아래 링크는 해당 기능을 구현한 코드로 연결됩니다.
 
 | 쪽 | 기능 | 구현과 코드 |
 | --- | --- | --- |
-| 6–7 | 온라인 로비 | Relay 응답을 기다리는 동안 참가가 취소되면 [이미 참여한 로비에서 나간 뒤 요청을 종료](Source/Assets/01_Scripts/Network/InternetRoomService.cs#L126-L157)합니다. |
-| 8 | 사냥터 생성 수 제한 | [현재 몬스터 수와 상한](Source/Assets/01_Scripts/Map/MonsterSpawner.cs#L181-L188)을 비교합니다. 상한이 7마리이고 5마리가 살아 있으면 4마리 생성 요청에도 2마리만 추가합니다. |
-| 9–11 | 캐릭터 성장과 장비 | [저장 데이터를 복원](Source/Assets/01_Scripts/Save/SaveDataRestorer.cs#L10-L30)할 때 [레벨별 능력치를 다시 계산](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)합니다. 장비를 바꿀 때는 [인벤토리와 착용 슬롯을 함께 처리](Source/Assets/01_Scripts/Item/EquipmentTransferService.cs#L18-L42)합니다. |
+| 6–7 | 로비 참가 취소 | Relay 응답이 도착하면 [참가 취소 여부를 다시 확인](Source/Assets/01_Scripts/Network/InternetRoomService.cs#L126-L157)합니다. 이미 취소했다면 해당 로비에서 나갑니다. |
+| 8 | 사냥터 몬스터 수 제한 | [현재 몬스터 수와 상한](Source/Assets/01_Scripts/Map/MonsterSpawner.cs#L181-L188)을 비교합니다. 최대 7마리 중 5마리가 살아 있으면 다음 생성 시점에 2마리만 추가합니다. |
+| 9–11 | 캐릭터 복원과 장비 교체 | [저장 데이터를 복원](Source/Assets/01_Scripts/Save/SaveDataRestorer.cs#L10-L30)할 때 [1레벨 능력치부터 다시 계산](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)합니다. 장비 교체 시 [기존 장비를 가방에 넣은 뒤 착용 슬롯을 변경](Source/Assets/01_Scripts/Item/EquipmentTransferService.cs#L18-L42)합니다. |
 | 12–13 | 몬스터 행동과 보스 공격 | [몬스터 상태 전환](Source/Assets/01_Scripts/Monster/MonsterFSM/MonsterFSM.cs#L93-L147)을 관리하고, 보스의 [최종 예고선과 투사체](Source/Assets/01_Scripts/Monster/Attack/Boss/Attack/BossFanProjectileAttack.cs#L33-L68)가 같은 발사점과 방향을 쓰도록 했습니다. |
-| 14–17 | 협동 보스전 | [현재·최대 HP를 함께 전송](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L276-L278)합니다. 참가자 화면에서는 [기본 공격 준비 자세](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L733-L741)를 먼저 보여 주고, 실제 공격과 피해는 서버가 판정합니다. |
+| 14–16 | 협동 보스전 | 서버가 [보스의 현재 HP와 최대 HP를 함께 전송](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L276-L278)합니다. 참가자 화면에서는 [기본 공격 준비 자세](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L733-L741)를 먼저 보여 주고, 실제 공격과 피해는 서버가 판정합니다. |
+| 17 | 이동·점프 반응 시간 | [참가자 본인의 위치 보간 상한](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L228-L235)을 0.10초와 0.04초로 설정해 입력 후 캐릭터가 0.1유닛 움직일 때까지 걸린 시간을 비교했습니다. |
 | 18 | 전투 보상 저장 | [결과 ID로 중복 지급을 차단](Source/Assets/01_Scripts/Save/LocalBattleResult.cs#L44-L90)합니다. 파일 저장이 실패하면 같은 세션에서 기존 결과를 그대로 다시 저장합니다. |
+| 19–20 | Unity 에디터 도구 | [아이템 수량](Source/Assets/01_Scripts/Editor/ItemTesterEditor.cs#L45-L47)과 [캐릭터 레벨](Source/Assets/01_Scripts/Editor/ExpTesterEditor.cs#L15-L25)을 조정하고, [퀘스트 보상 지급 후 저장 실패](#ai-활용과-검증-도구)를 재현합니다. |
+
+**17쪽 측정 결과** · 보간 상한을 0.10초에서 0.04초로 낮췄을 때 이동은 127ms에서 98ms로, 점프는 66ms에서 53ms로 줄었습니다. 같은 PC에서 방장과 참가자를 따로 실행하고 설정별로 3회 측정한 중앙값을 비교했습니다. 키보드와 모니터의 지연은 측정에서 제외했습니다.
 
 **구현 해설**　[참가자 입력과 서버 판정](01-coop-input.md) · [보스 공격 예고](02-boss-telegraph.md) · [보상 저장과 재시도](03-battle-result-save.md)
 
 ## 검증 기록
 
-개인 프로젝트에서 선정한 기능 QA 사례입니다. [QA 통합 보고서](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true)에 재현 절차와 결과, 검사 로그를 모았습니다.
+개인 프로젝트에서 진행 기록과 보상에 영향을 주는 오류, 화면 표시와 실제 전투 판정의 차이를 우선 확인했습니다. [QA 통합 보고서](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true)에 세 사례의 재현 절차와 검사 로그를 모았습니다.
 
-| 검사 대상 | 확인한 결과 | QA 발표 자료 | 통합 보고서 |
+| 검사 대상 | 확인한 결과 | QA 포트폴리오 | 통합 보고서 |
 | --- | --- | --- | --- |
-| 같은 캐릭터에 저장 반복 적용 | 장비가 없는 5레벨 캐릭터의 최대 HP가 저장 직전 550에서 2회차 950, 3회차 1,350으로 증가했습니다. 수정 후 세 가지 장비 조건에서 2·3회차를 비교한 6건 모두 저장 직전 능력치와 일치했습니다. | 5–8쪽 | 1–2쪽, 6쪽 |
-| 보스 부채꼴 공격 | 직접 피했을 때 HP는 2,430으로 유지됐고, 별도로 피격됐을 때는 2,040에서 1,933으로 107 줄었습니다. 자동 검사에서는 공격 경로 밖에 캐릭터를 고정하고 투사체 5발이 모두 회수될 때까지 HP 1,000이 유지되는지 확인했습니다. | 13–17쪽 | 3–4쪽, 7쪽 |
-| 방장과 참가자의 보스 체력 표시 | 테스트용 최대 HP가 서로 달라 체력 바가 다르게 보였습니다. [서버가 보낸 두 값으로 표시](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L334-L337)하도록 수정한 뒤, 같은 PC에서 5개 시점을 두 차례 비교해 10회 모두 체력 비율과 막대 수가 일치했습니다. | 18–21쪽 | 5쪽 |
+| 동일 캐릭터에 저장 데이터 반복 적용 | 장비가 없는 5레벨 캐릭터의 최대 HP가 저장 직전 550에서 2회차 950, 3회차 1,350으로 늘었습니다. 수정 후 장비 조건 3가지에서 2·3회차를 비교한 6건 모두 저장 직전 능력치와 일치했습니다. | 5–8쪽 | 1–2쪽, 6쪽 |
+| 보스 부채꼴 공격 | 투사체 5발이 모두 마지막 예고선과 같은 방향으로 발사됐습니다. HP는 예고선이 보일 때 유지됐고 투사체가 처음 닿았을 때 줄었습니다. | 13–17쪽 | 3–4쪽, 7쪽 |
+| 협동 보스전 체력 표시 | 방장과 참가자가 서로 다른 최대 HP를 기준으로 체력 바를 계산했습니다. [서버가 보낸 현재 HP와 최대 HP로 계산](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L334-L337)하도록 고친 뒤, 5개 시점을 두 차례 비교해 10회 모두 비율과 막대 수가 일치했습니다. | 18–21쪽 | 5쪽 |
+
+### 보스 부채꼴 공격을 피했을 때와 맞았을 때
+
+- **12월 7일 직접 플레이** · 회피 전후 HP는 2,430으로 같았습니다. 별도의 피격 장면에서는 2,040에서 1,933으로 107 줄었습니다.
+- **12월 11일 Unity 자동 검사** · 캐릭터를 탄도 밖에 고정했습니다. 공격이 실제로 실행됐는지 확인하기 위해 투사체 5발이 생성돼 모두 회수될 때까지 관찰했고, HP는 1,000을 유지했습니다.
+- **12월 23일 Codex 자동 조작으로 재촬영** · QA 포트폴리오 16쪽 아래 두 장면입니다. 1레벨 캐릭터가 같은 거리에서 점프로 피했을 때 HP는 1,000으로 유지됐고, 제자리에서 맞았을 때는 888로 줄었습니다.
 
 ### 협동 보스전에서 두 화면을 비교한 시점
 
-Unity Main Editor와 Player 2에서 방장 쪽 최대 HP는 500, 참가자 쪽은 2,000으로 설정했습니다. 아래는 수정 후 화면이 안정됐을 때의 표시 비율입니다.
+같은 PC에서 Unity Main Editor와 Player 2를 실행하고 보스의 최대 HP를 방장 쪽은 500, 참가자 쪽은 2,000으로 설정했습니다. 아래는 수정 후 화면이 안정됐을 때의 표시 비율입니다.
 
-| 화면 | 입장 | 방장 공격 | 참가자 공격 | 연속 공격 | 재입장 |
+| 화면 | 입장 | 방장 공격 | 참가자 공격 | 연속 공격 | 재접속 후 재입장 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 방장 | 100% | 83% | 65% | 30% | 100% |
 | 참가자 | 100% | 83% | 65% | 30% | 100% |
@@ -54,9 +66,9 @@ Unity Main Editor와 Player 2에서 방장 쪽 최대 HP는 500, 참가자 쪽�
 
 ## AI 활용과 검증 도구
 
-퀘스트 보상 지급 직후 저장에 실패하면 같은 보상을 두 번 받을 수 있는지 확인했습니다. Codex를 활용해 [저장 실패와 재시도](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L729-L773)를 재현하는 Unity 에디터 도구를 만들었습니다.
+Codex를 활용해 퀘스트 보상 수령 직전까지 진행할 수 있는 Unity 에디터 도구를 만들었습니다. ‘숲길의 첫걸음’ 퀘스트에서 [달팽이 처치 8회를 모의 실행](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L566-L571)해 진행도가 8/8로 바뀌고 보상 수령 버튼이 활성화되는지 확인했습니다.
 
-별도 자동 검사에서는 보유량 10에 보상 7을 더한 직후 파일 쓰기를 한 번 실패시키자 메모리에는 17, 파일에는 10이 남았습니다. 보상 재요청은 거부됐고 저장만 다시 시도한 뒤 파일에도 17이 기록됐습니다. 자세한 과정은 QA 포트폴리오 9–10쪽에 담았습니다.
+별도 자동 검사에서는 10골드에 보상 7골드를 더한 직후 [파일 쓰기를 한 번 막았습니다](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L729-L773). 메모리에는 17골드, 파일에는 10골드가 남았습니다. 같은 보상을 다시 요청해도 추가 지급은 없었고, 저장만 재시도하자 파일에 17골드와 수령 기록이 남았습니다. 에디터 화면은 QA 포트폴리오 9쪽, 검사 결과는 10쪽에서 볼 수 있습니다.
 
 ## 게임 실행
 

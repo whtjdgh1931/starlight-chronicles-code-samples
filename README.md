@@ -6,8 +6,8 @@
 
 | 포트폴리오 | 주요 내용 | PDF | PowerPoint |
 | --- | --- | --- | --- |
-| **클라이언트 개발** | 캐릭터 복원, 협동 전투 입력과 서버 판정, 보상 저장 | [보기 · 21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 42.3 MB · GIF 5개](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
-| **게임 QA** | 능력치 오류 재현, 투사체 회피·피격 비교, 방장과 참가자의 화면 대조 | [보기 · 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 41.9 MB · GIF 1개](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
+| **클라이언트 개발** | 캐릭터 복원, 협동 전투 입력과 서버 판정, 보상 저장 | [보기 · 21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 35.5 MB · GIF 5개](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
+| **게임 QA** | 능력치 오류 재현, 투사체 회피·피격 비교, 방장과 참가자의 화면 대조 | [보기 · 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 11.2 MB · GIF 1개](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
 | **QA 통합 보고서** | 저장 복원, 보스 투사체, 협동 보스 체력 표시의 재현 절차와 결과 | [보기 · 7쪽](docs/portfolio/Starlight_Chronicles_QA_Report.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true) | — |
 
 **[통합 포트폴리오 보기 · 55쪽](docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf)** · [PDF 다운로드 · 9.9 MB](docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf?raw=true)

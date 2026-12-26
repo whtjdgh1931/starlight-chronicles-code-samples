@@ -6,15 +6,15 @@
 
 | 포트폴리오 | 주요 내용 | PDF | PowerPoint |
 | --- | --- | --- | --- |
-| **클라이언트 개발** | 캐릭터 복원, 협동 전투 입력과 서버 판정, 보상 저장 | [보기 · 21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 35.5 MB · GIF 5개](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
-| **게임 QA** | 능력치 오류 재현, 투사체 회피·피격 비교, 방장과 참가자의 화면 대조 | [보기 · 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 11.2 MB · GIF 1개](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
+| **클라이언트 개발** | 로비 연결, 캐릭터 복원, 협동 전투의 입력 처리와 서버 판정 | [보기 · 21쪽](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf) · [다운로드 · 7.2 MB](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf?raw=true) | [PPTX 35.5 MB · GIF 5개](docs/portfolio/Starlight_Chronicles_Client_Portfolio.pptx?raw=true) |
+| **게임 QA** | 저장 복원 오류 재현, 투사체 회피·피격 비교, 보스 체력 표시 재검사 | [보기 · 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드 · 7.3 MB](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 11.2 MB · GIF 1개](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
 | **QA 통합 보고서** | 저장 복원, 보스 투사체, 협동 보스 체력 표시의 재현 절차와 결과 | [보기 · 7쪽](docs/portfolio/Starlight_Chronicles_QA_Report.pdf) · [다운로드](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true) | — |
 
-**[통합 포트폴리오 보기 · 55쪽](docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf)** · [PDF 다운로드 · 9.9 MB](docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf?raw=true)
+**[통합 포트폴리오 보기 · 55쪽](docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf)** · [PDF 다운로드 · 9.7 MB](docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf?raw=true)
 
-Starlight Chronicles(1–21쪽), Project Nemesis(22–40쪽), 출격! 용병단(41–55쪽)을 한 파일에 담았습니다.
+**1–21쪽** Starlight Chronicles · **22–40쪽** Project Nemesis · **41–55쪽** 출격! 용병단
 
-클라이언트 개발은 **3쪽**, 게임 QA는 **2쪽**에 목차가 있습니다. PDF를 내려받으면 목차와 본문 상단 메뉴에서 원하는 장으로 이동할 수 있습니다. 개요의 YouTube와 GitHub 로고는 플레이 영상과 소스 코드로 연결됩니다. GIF는 PowerPoint 슬라이드 쇼에서 재생됩니다.
+PDF를 내려받으면 목차와 상단 메뉴에서 원하는 장으로 이동할 수 있습니다. 목차는 **클라이언트 3쪽**, **QA 2쪽**에 있습니다. 프로젝트 개요의 YouTube와 GitHub 로고를 누르면 플레이 영상과 소스 코드가 열립니다. PDF에는 GIF가 정지 화면으로 표시됩니다. 움직임은 PowerPoint 슬라이드 쇼에서 확인할 수 있습니다.
 
 [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행) · [Unity 데모](#unity-데모-실행) · [C# 소스 300개](Source/Assets) · [QA 검사 결과](#검증-기록) · [AI 활용 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-ai-portfolio)
 
@@ -24,20 +24,20 @@ Starlight Chronicles(1–21쪽), Project Nemesis(22–40쪽), 출격! 용병단(
 
 ## 핵심 구현
 
-클라이언트 포트폴리오 5쪽에서 캐릭터 선택부터 보상 저장까지 각 단계를 담당하는 클래스를 볼 수 있습니다. 아래 링크는 해당 기능을 구현한 코드로 연결됩니다.
+클라이언트 포트폴리오 **5쪽**에서 캐릭터 선택부터 보상 저장까지 각 단계의 담당 클래스를 확인할 수 있습니다. 표의 링크는 해당 코드로 연결됩니다.
 
 | 쪽 | 기능 | 구현과 코드 |
 | --- | --- | --- |
-| 6–7 | 로비 참가 취소 | Relay 응답이 도착하면 [참가 취소 여부를 다시 확인](Source/Assets/01_Scripts/Network/InternetRoomService.cs#L126-L157)합니다. 이미 취소했다면 해당 로비에서 나갑니다. |
+| 6–7 | 로비 참가와 취소 | Unity Lobby에 참가한 뒤 Relay에 연결합니다. [로비 참가 직후와 Relay 응답 직후에 취소 여부를 확인](Source/Assets/01_Scripts/Network/InternetRoomService.cs#L126-L157)합니다. 요청이 취소됐다면 방 등록을 중단하고 로비에서 나갑니다. |
 | 8 | 사냥터 몬스터 수 제한 | [현재 몬스터 수와 상한](Source/Assets/01_Scripts/Map/MonsterSpawner.cs#L181-L188)을 비교합니다. 최대 7마리 중 5마리가 살아 있으면 다음 생성 시점에 2마리만 추가합니다. |
 | 9–11 | 캐릭터 복원과 장비 교체 | [저장 데이터를 복원](Source/Assets/01_Scripts/Save/SaveDataRestorer.cs#L10-L30)할 때 [1레벨 능력치부터 다시 계산](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)합니다. 장비 교체 시 [기존 장비를 가방에 넣은 뒤 착용 슬롯을 변경](Source/Assets/01_Scripts/Item/EquipmentTransferService.cs#L18-L42)합니다. |
-| 12–13 | 몬스터 행동과 보스 공격 | [몬스터 상태 전환](Source/Assets/01_Scripts/Monster/MonsterFSM/MonsterFSM.cs#L93-L147)을 관리하고, 보스의 [최종 예고선과 투사체](Source/Assets/01_Scripts/Monster/Attack/Boss/Attack/BossFanProjectileAttack.cs#L33-L68)가 같은 발사점과 방향을 쓰도록 했습니다. |
+| 12–13 | 몬스터 행동과 보스 공격 | [몬스터 상태 전환](Source/Assets/01_Scripts/Monster/MonsterFSM/MonsterFSM.cs#L93-L147)을 관리하고, 보스의 [최종 예고선과 투사체](Source/Assets/01_Scripts/Monster/Attack/Boss/Attack/BossFanProjectileAttack.cs#L33-L68)가 같은 발사점과 방향을 사용합니다. |
 | 14–16 | 협동 보스전 | 서버가 [보스의 현재 HP와 최대 HP를 함께 전송](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L276-L278)합니다. 참가자 화면에서는 [기본 공격 준비 자세](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L733-L741)를 먼저 보여 주고, 실제 공격과 피해는 서버가 판정합니다. |
 | 17 | 이동·점프 반응 시간 | [참가자 본인의 위치 보간 상한](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L228-L235)을 0.10초와 0.04초로 설정해 입력 후 캐릭터가 0.1유닛 움직일 때까지 걸린 시간을 비교했습니다. |
 | 18 | 전투 보상 저장 | [결과 ID로 중복 지급을 차단](Source/Assets/01_Scripts/Save/LocalBattleResult.cs#L44-L90)합니다. 파일 저장이 실패하면 같은 세션에서 기존 결과를 그대로 다시 저장합니다. |
-| 19–20 | Unity 에디터 도구 | [아이템 수량](Source/Assets/01_Scripts/Editor/ItemTesterEditor.cs#L45-L47)과 [캐릭터 레벨](Source/Assets/01_Scripts/Editor/ExpTesterEditor.cs#L15-L25)을 조정하고, [퀘스트 보상 지급 후 저장 실패](#ai-활용과-검증-도구)를 재현합니다. |
+| 19–20 | 검사 도구와 저장 재시도 | Unity 인스펙터에서 [골드](Source/Assets/01_Scripts/Editor/GoldTesterEditor.cs#L17-L26), [아이템 수량](Source/Assets/01_Scripts/Editor/ItemTesterEditor.cs#L45-L47), [레벨](Source/Assets/01_Scripts/Editor/ExpTesterEditor.cs#L15-L25)을 조정합니다. [퀘스트 보상 지급 직후의 저장 실패](#ai-활용과-검증-도구)는 별도 자동 검사로 재현했습니다. |
 
-**17쪽 측정 결과** · 보간 상한을 0.10초에서 0.04초로 낮췄을 때 이동은 127ms에서 98ms로, 점프는 66ms에서 53ms로 줄었습니다. 같은 PC에서 방장과 참가자를 따로 실행하고 설정별로 3회 측정한 중앙값을 비교했습니다. 키보드와 모니터의 지연은 측정에서 제외했습니다.
+**17쪽 · 이동과 점프 반응 시간**　같은 PC에서 방장과 참가자를 따로 실행하고 참가자 본인의 위치 보간 상한만 0.10초에서 0.04초로 낮췄습니다. 설정별로 3회씩 측정한 중앙값은 이동이 **127 → 98 ms**, 점프가 **66 → 53 ms**였습니다. 키보드와 모니터에서 발생하는 지연은 제외했습니다.
 
 **구현 해설**　[참가자 입력과 서버 판정](01-coop-input.md) · [보스 공격 예고](02-boss-telegraph.md) · [보상 저장과 재시도](03-battle-result-save.md)
 
@@ -48,10 +48,10 @@ Starlight Chronicles(1–21쪽), Project Nemesis(22–40쪽), 출격! 용병단(
 | 검사 대상 | 확인한 결과 | QA 포트폴리오 | 통합 보고서 |
 | --- | --- | --- | --- |
 | 동일 캐릭터에 저장 데이터 반복 적용 | 장비가 없는 5레벨 캐릭터의 최대 HP가 저장 직전 550에서 2회차 950, 3회차 1,350으로 늘었습니다. 수정 후 장비 조건 3가지에서 2·3회차를 비교한 6건 모두 저장 직전 능력치와 일치했습니다. | 5–8쪽 | 1–2쪽, 6쪽 |
-| 보스 부채꼴 공격 | 투사체 5발이 모두 마지막 예고선과 같은 방향으로 발사됐습니다. HP는 예고선이 보일 때 유지됐고 투사체가 처음 닿았을 때 줄었습니다. | 13–17쪽 | 3–4쪽, 7쪽 |
-| 협동 보스전 체력 표시 | 방장과 참가자가 서로 다른 최대 HP를 기준으로 체력 바를 계산했습니다. [서버가 보낸 현재 HP와 최대 HP로 계산](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L334-L337)하도록 고친 뒤, 5개 시점을 두 차례 비교해 10회 모두 비율과 막대 수가 일치했습니다. | 18–21쪽 | 5쪽 |
+| 보스 부채꼴 공격 | 투사체 5발의 발사 방향이 각각 최종 예고선과 일치했습니다. 예고 중에는 HP가 유지됐고, 발사 0.504초 뒤 투사체가 처음 닿았을 때 HP가 줄었습니다. | 13–17쪽 | 3–4쪽, 7쪽 |
+| 협동 보스전 체력 표시 | 테스트를 위해 방장 쪽에서만 보스 최대 HP를 낮추자 두 화면의 체력 비율이 달라졌습니다. [서버가 보낸 현재 HP와 최대 HP로 계산](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L334-L337)하도록 수정한 뒤 다섯 시점을 두 차례씩 비교했습니다. 화면이 안정된 뒤 **10회 모두 비율과 막대 수가 일치**했습니다. | 18–21쪽 | 5쪽 |
 
-### 보스 부채꼴 공격을 피했을 때와 맞았을 때
+### 보스 부채꼴 공격의 회피와 피격 · QA 16쪽
 
 - **12월 7일 직접 플레이** · 회피 전후 HP는 2,430으로 같았습니다. 별도의 피격 장면에서는 2,040에서 1,933으로 107 줄었습니다.
 - **12월 11일 Unity 자동 검사** · 캐릭터를 탄도 밖에 고정했습니다. 공격이 실제로 실행됐는지 확인하기 위해 투사체 5발이 생성돼 모두 회수될 때까지 관찰했고, HP는 1,000을 유지했습니다.
@@ -59,7 +59,7 @@ Starlight Chronicles(1–21쪽), Project Nemesis(22–40쪽), 출격! 용병단(
 
 ### 협동 보스전에서 두 화면을 비교한 시점
 
-같은 PC에서 Unity Main Editor와 Player 2를 실행하고 보스의 최대 HP를 방장 쪽은 500, 참가자 쪽은 2,000으로 설정했습니다. 아래는 수정 후 화면이 안정됐을 때의 표시 비율입니다.
+수정 후 재검사에서는 같은 PC에서 Unity Main Editor와 Player 2를 실행했습니다. 보스의 최대 HP를 방장 쪽은 500, 참가자 쪽은 2,000으로 설정했습니다. 아래는 각 시점에 화면이 안정된 뒤 읽은 값입니다.
 
 | 화면 | 입장 | 방장 공격 | 참가자 공격 | 연속 공격 | 재접속 후 재입장 |
 | --- | ---: | ---: | ---: | ---: | ---: |
